@@ -1,2 +1,20 @@
-docs/superpowers
-AGENTS.md 
+# Coding-agent docs, notes, and configs stay local; never commit them.
+docs/
+.superpowers/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursor/
+.cursorrules
+.windsurf/
+.claude/
+.codex/
+.opencode/
+.aider*
+.continue/
+.roo/
+.kilocode/
+.agent/
+.agents/
+.github/copilot-instructions.md
+.github/instructions/
