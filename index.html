@@ -14,9 +14,14 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="assets/styles.css" />
-  <script>document.documentElement.className += " js";</script>
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      if (!window.__gkReady) document.documentElement.classList.remove("js");
+    }, 2000);
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -80,7 +85,7 @@ shell : Zsh + Zinit + Termux, no root
 
 <span class="c-dim">┌──(</span><span class="c-cyan">kaos</span><span class="c-dim">㉿</span><span class="c-green">termux</span><span class="c-dim">)-[~]</span>
 <span class="c-dim">└─$</span> <span class="c-cyan">uptime</span>
-up since 2024 · <span id="uptime-repos">45</span> public repos</code></pre>
+up since 2024 · <span id="uptime-repos">45+</span> public repos</code></pre>
         </div>
       </div>
 
@@ -175,7 +180,7 @@ up since 2024 · <span id="uptime-repos">45</span> public repos</code></pre>
         <li><a href="https://github.com/GeneralKaos666/font-changer-termux" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span class="name">font-changer-termux</span><span class="desc">Font tools for Termux</span></a></li>
         <li><a href="https://github.com/GeneralKaos666/ghost-rain" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span class="name">ghost-rain</span><span class="desc">Matrix rain wallpaper with a system HUD</span></a></li>
       </ul>
-      <p class="hint"><sub>Recently touched repositories. Pulled live from GitHub when JavaScript is available.</sub></p>
+      <p class="hint"><span class="small">Recently touched repositories. Pulled live from GitHub when JavaScript is available.</span></p>
     </section>
 
     <section id="stats" class="section" aria-labelledby="stats-title">
@@ -187,9 +192,9 @@ up since 2024 · <span id="uptime-repos">45</span> public repos</code></pre>
         <div class="stat"><span class="stat-num">2024</span><span class="stat-label">building since</span></div>
       </div>
       <div class="stat-cards" data-reveal>
-        <img src="https://github-stats-extended.vercel.app/api?username=GeneralKaos666&show_icons=true&theme=github_dark&hide_border=true&rank_icon=github&title_color=00FFFF&icon_color=BF00FF&text_color=c9d1d9&bg_color=0D1117" alt="GeneralKaos666's GitHub stats" loading="lazy" />
-        <img src="https://streak-stats.demolab.com/?user=GeneralKaos666&hide_border=true&background=0D1117&ring=BF00FF&fire=00FFFF&currStreakNum=39FF14&currStreakLabel=00FFFF&sideNums=c9d1d9&sideLabels=00FFFF&dates=8b949e" alt="GitHub contribution streak" loading="lazy" />
-        <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=GeneralKaos666&theme=github_dark" alt="Contribution and language summary" loading="lazy" />
+        <img src="https://github-stats-extended.vercel.app/api?username=GeneralKaos666&show_icons=true&theme=github_dark&hide_border=true&rank_icon=github&title_color=00FFFF&icon_color=BF00FF&text_color=c9d1d9&bg_color=0D1117" alt="GeneralKaos666's GitHub stats" width="467" height="195" loading="lazy" referrerpolicy="no-referrer" />
+        <img src="https://streak-stats.demolab.com/?user=GeneralKaos666&hide_border=true&background=0D1117&ring=BF00FF&fire=00FFFF&currStreakNum=39FF14&currStreakLabel=00FFFF&sideNums=c9d1d9&sideLabels=00FFFF&dates=8b949e" alt="GitHub contribution streak" width="495" height="195" loading="lazy" referrerpolicy="no-referrer" />
+        <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=GeneralKaos666&theme=github_dark" alt="Contribution and language summary" width="700" height="200" loading="lazy" referrerpolicy="no-referrer" />
       </div>
     </section>
 
@@ -202,14 +207,14 @@ up since 2024 · <span id="uptime-repos">45</span> public repos</code></pre>
         </a>
         <a class="contact-card" href="https://github.com/GeneralKaos666?tab=repositories" target="_blank" rel="noopener">
           <span class="contact-label">All repositories</span>
-          <span class="contact-value">45+ and counting</span>
+          <span class="contact-value">on GitHub</span>
         </a>
         <a class="contact-card" href="mailto:xkiller1177@gmail.com">
           <span class="contact-label">Email</span>
           <span class="contact-value">xkiller1177@gmail.com</span>
         </a>
       </div>
-      <p class="hint"><sub>Issues and pull requests are welcome on any repository.</sub></p>
+      <p class="hint"><span class="small">Issues and pull requests are welcome on any repository.</span></p>
     </section>
   </main>
 

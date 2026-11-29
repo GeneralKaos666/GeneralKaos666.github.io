@@ -34,7 +34,6 @@ If the GitHub API is unavailable or rate-limited, the page silently keeps its st
 | `assets/app.js` | Progressive enhancement and live GitHub data |
 | `404.html` | Not-found page |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
-| `docs/superpowers/specs/2026-10-08-github-pages-links-site-design.md` | Design brief and implementation notes |
 
 ## Local preview
 

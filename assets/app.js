@@ -6,7 +6,8 @@
 
   var USER = "GeneralKaos666";
   var API = "https://api.github.com";
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduce = !!(motionQuery && motionQuery.matches);
 
   /* ---------------------------- utilities -------------------------------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -30,6 +31,7 @@
     if (reduce) { el.textContent = ROLES[0]; return; }
     var ri = 0, ci = 0, deleting = false;
     (function tick() {
+      if (reduce) { el.textContent = ROLES[0]; return; }
       var role = ROLES[ri];
       el.textContent = role.slice(0, ci);
       if (!deleting) {
@@ -69,16 +71,49 @@
       if (id && id.charAt(0) === "#") map[id.slice(1)] = a;
     });
     var sections = $$("main section[id]");
-    if (!sections.length || !("IntersectionObserver" in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove("active"); });
-        var a = map[e.target.id];
-        if (a) a.classList.add("active");
+    if (!sections.length) return;
+
+    function activate(a) {
+      links.forEach(function (l) {
+        l.classList.remove("active");
+        l.removeAttribute("aria-current");
       });
-    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
-    sections.forEach(function (s) { io.observe(s); });
+      if (a) {
+        a.classList.add("active");
+        a.setAttribute("aria-current", "location");
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) activate(map[e.target.id]);
+        });
+      }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+      sections.forEach(function (s) { io.observe(s); });
+    }
+
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var doc = document.documentElement;
+        if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+          activate(links[links.length - 1]);
+        }
+      });
+    }, { passive: true });
+  }
+
+  /* --------------------------- motion changes ---------------------------- */
+  function watchMotion() {
+    if (!motionQuery || !motionQuery.addEventListener) return;
+    motionQuery.addEventListener("change", function (e) {
+      reduce = e.matches;
+      if (reduce) $$("[data-reveal]").forEach(function (n) { n.classList.add("is-visible"); });
+    });
   }
 
   /* ------------------------------- data ---------------------------------- */
@@ -96,8 +131,12 @@
     repos.forEach(function (r) { byName[r.name.toLowerCase()] = r; });
     $$("[data-stars]").forEach(function (el) {
       var r = byName[String(el.getAttribute("data-stars")).toLowerCase()];
-      if (r) el.textContent = "★ " + r.stargazers_count;
+      el.textContent = r ? "★ " + r.stargazers_count : "—";
     });
+  }
+
+  function clearStars() {
+    $$("[data-stars]").forEach(function (el) { el.textContent = ""; });
   }
 
   function renderStats(user, repos) {
@@ -139,21 +178,34 @@
     }).join("");
   }
 
+  async function fetchRepos() {
+    var all = [];
+    for (var page = 1; page <= 5; page++) {
+      var res = await fetch(API + "/users/" + USER + "/repos?sort=pushed&direction=desc&per_page=100&page=" + page, { headers: { Accept: "application/vnd.github+json" } });
+      if (!res.ok) return null;
+      var batch = await res.json();
+      if (!Array.isArray(batch)) return null;
+      all = all.concat(batch);
+      if (batch.length < 100) break;
+    }
+    return all;
+  }
+
   async function loadData() {
     try {
-      var responses = await Promise.all([
+      var results = await Promise.all([
         fetch(API + "/users/" + USER, { headers: { Accept: "application/vnd.github+json" } }),
-        fetch(API + "/users/" + USER + "/repos?sort=pushed&direction=desc&per_page=100", { headers: { Accept: "application/vnd.github+json" } })
+        fetchRepos()
       ]);
-      if (!responses[0].ok || !responses[1].ok) return;
-      var user = await responses[0].json();
-      var repos = await responses[1].json();
-      if (!Array.isArray(repos)) return;
+      var userRes = results[0], repos = results[1];
+      if (!userRes.ok || !repos) { clearStars(); return; }
+      var user = await userRes.json();
       hydrateStars(repos);
       renderStats(user, repos);
       renderWorking(repos);
     } catch (e) {
       /* offline or rate limited: static content stands */
+      clearStars();
     }
   }
 
@@ -161,11 +213,12 @@
   function init() {
     var y = $("#year");
     if (y) y.textContent = new Date().getFullYear();
+    watchMotion();
     typeRoles();
     reveal();
     navHighlight();
     loadData();
-    document.documentElement.classList.add("js");
+    window.__gkReady = true;
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

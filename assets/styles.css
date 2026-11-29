@@ -37,6 +37,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -133,6 +134,7 @@ img { max-width: 100%; height: auto; }
   margin: 0 auto;
   padding: 12px 20px;
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   background: linear-gradient(to bottom, rgba(5, 7, 13, .85), rgba(5, 7, 13, .35));
   border-bottom: 1px solid var(--line);
 }
@@ -438,6 +440,7 @@ h2::after {
   padding: 2px 8px;
 }
 .stars { font-size: .78rem; color: var(--cyan); }
+.stars:empty { display: none; }
 
 /* ------------------------------ working ---------------------------------- */
 .working { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -470,6 +473,7 @@ h2::after {
 .working .name { color: var(--cyan); font-weight: 500; }
 .working .desc { color: var(--muted); font-size: .84rem; }
 .hint { color: var(--muted); margin-top: 16px; }
+.small { font-size: .78rem; }
 
 /* ------------------------------- stats ----------------------------------- */
 .stat-strip {
@@ -560,7 +564,7 @@ h2::after {
   transition: opacity .6s ease, transform .6s ease;
   will-change: opacity, transform;
 }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
+.js [data-reveal].is-visible { opacity: 1; transform: none; will-change: auto; }
 
 /* ------------------------------ responsive ------------------------------- */
 @media (max-width: 760px) {
