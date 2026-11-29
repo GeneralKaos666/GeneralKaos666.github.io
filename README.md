@@ -9,7 +9,7 @@ Live at **https://generalkaos666.github.io/**
 A single-page, zero-build static site. Plain HTML, CSS, and JavaScript — no bundler, no
 dependencies, no install step. It deploys straight from the default branch via GitHub Pages.
 
-Cyberpunk neon aesthetic shared with the profile README: cyan, magenta, and green on a dark
+Cyberpunk neon aesthetic shared with the profile README: cyan, pink, and violet on a dark
 background, with an animated aurora backdrop, scanlines, a glitch title, a typing role line,
 and scroll reveals.
 

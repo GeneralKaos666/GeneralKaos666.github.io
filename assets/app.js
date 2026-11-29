@@ -118,12 +118,12 @@
 
   /* ------------------------------- data ---------------------------------- */
   var NOTES = {
-    "termux-aerotheme-plasma": "Windows 7 Aero recreated for KDE Plasma 6 on Android",
-    "electron-for-termux": "Electron runtime for Termux",
-    "pdx-bus-tracker": "TriMet arrivals, rebuilt on Compose",
-    "font-changer-termux": "Font tools for Termux",
-    "ghost-rain": "Matrix rain wallpaper with a system HUD",
-    "flutter-for-termux-beta": "Flutter on Termux, channel main"
+    "opencode-android": "Native OpenCode v2 builds for Termux, installed as opencode2",
+    "flutter-for-termux-beta": "Run Flutter on Termux, channel main",
+    "termux-apt-repo": "Personal apt repo for Termux",
+    "termux-aerotheme-plasma": "Windows 7 Aero for KDE Plasma 6 on Android",
+    "pdx-bus-tracker": "TriMet arrivals for Android",
+    "ghost-rain": "Matrix rain wallpaper with a system HUD"
   };
 
   function hydrateStars(repos) {
@@ -166,7 +166,8 @@
     var list = $("#working-list");
     if (!list) return;
     var own = repos.filter(function (r) {
-      return !r.fork && !r.archived && r.name !== USER && r.name !== USER + ".github.io";
+      return !r.fork && !r.archived && !!r.description &&
+        r.name !== USER && r.name !== USER + ".github.io";
     }).slice(0, 5);
     if (own.length < 3) return; // keep the curated static list
     list.innerHTML = own.map(function (r) {
